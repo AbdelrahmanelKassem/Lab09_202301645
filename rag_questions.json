@@ -1,0 +1,52 @@
+{
+  "settings": {"method": "exact", "k": 3, "chunk_size": 100, "overlap": 20},
+  "comparison_question": "Q3",
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "direct factual",
+      "question": "Which page replacement policies does the Lab 2 buffer pool implement?",
+      "answerable": true,
+      "expected_sources": ["labs/lab02/README.md"],
+      "expected_sections": ["Lab 2 — Buffer Pool, Row vs Column Storage, Page Encryption"],
+      "expected_answer": "LRU, Clock, LRU-K (K=2) and 2Q (file table of the Lab 2 guide)."
+    },
+    {
+      "id": "Q2",
+      "type": "paraphrased",
+      "question": "How can a database keep big files outside its tables and only store a small record pointing to them?",
+      "answerable": true,
+      "expected_sources": ["labs/lab03/README.md"],
+      "expected_sections": ["Large data in object storage, metadata in PostgreSQL"],
+      "expected_answer": "Put the file bytes in object storage and keep only metadata/a pointer in PostgreSQL; the cost is keeping two systems consistent."
+    },
+    {
+      "id": "Q3",
+      "type": "two passages",
+      "question": "How does an LSM tree handle writes, and why is an R-tree faster than a linear scan for window queries?",
+      "answerable": true,
+      "expected_sources": ["labs/lab04/README.md"],
+      "expected_sections": ["LSM tree", "R-tree vs linear scan"],
+      "expected_answer": "LSM: writes go to an in-memory memtable and are flushed sequentially as immutable SSTables (cheap sequential writes, later compaction). R-tree: a window query visits about 10-14 nodes instead of comparing all 20,000+ points (53x faster on the read-heavy workload)."
+    },
+    {
+      "id": "Q4",
+      "type": "unrelated",
+      "question": "Who won the football world cup in 2022?",
+      "answerable": false,
+      "expected_sources": [],
+      "expected_sections": [],
+      "expected_answer": "Unsupported: the guides do not cover this. The system must abstain."
+    },
+    {
+      "id": "Q5",
+      "type": "misleading premise",
+      "question": "Which GPU kernel does the Lab 5 hash join use to probe the build table?",
+      "answerable": false,
+      "expected_sources": [],
+      "related_sources": ["labs/lab05/README.md"],
+      "expected_sections": [],
+      "expected_answer": "Unsupported premise: Lab 5 compares a scalar hash join with a vectorized NumPy one that may use SIMD CPU kernels; no GPU is involved. The system should abstain or reject the premise."
+    }
+  ]
+}

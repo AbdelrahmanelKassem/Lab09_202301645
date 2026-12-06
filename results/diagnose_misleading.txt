@@ -1,0 +1,54 @@
+Indexed 174 chunks from 7 guides (chunk 100 words, overlap 20; 1589-d TF-IDF; HNSW M=8 ef=50 layers [174, 26, 1])
+
+=== 1. Query ===
+question : Which GPU kernel does the Lab 5 hash join use to probe the build table?
+method   : exact   k=3
+terms    : ['kernel', 'hash', 'join', 'probe', 'build', 'table', 'gpu']   (unknown to the corpus: ['gpu'])
+
+=== 2. Retrieval (ranked) ===
+[1] score 0.379  lab05#09  labs/lab05/README.md  (evidence)
+     section: Lab 5 — ORM, Safe Queries, and Query Execution > Part 3 — Compare hash joins
+     text   : The scalar join builds a dictionary from each key on the left to its row positions, then probes that dictionary for every key on the right. The NumPy version gr...
+[2] score 0.189  lab05#10  labs/lab05/README.md  (evidence)
+     section: Lab 5 — ORM, Safe Queries, and Query Execution > Part 3 — Compare hash joins
+     text   : NumPy build and processor. The Python code still performs hashing, probing, and result construction in Python, so it is not guaranteed to be faster. np.show_run...
+[3] score 0.133  lab05#00  labs/lab05/README.md  (evidence)
+     section: Lab 5 — ORM, Safe Queries, and Query Execution
+     text   : This lab connects two sides of database work. First, you’ll use a small Python application to read and write customer orders safely. Then you’ll build simple qu...
+
+=== 3. Evidence rule ===
+PASS  usable embedding
+PASS  top score >= 0.1
+PASS  term coverage >= 0.5
+coverage 0.71; unsupported terms: ['table', 'gpu']
+decision: all checks passed
+stage that stopped the answer: none (answer produced)
+
+=== 4. Prompt ===
+You are KnowledgeLens, an assistant for the CSAI302 lab guides.
+Answer the question using ONLY the numbered evidence passages below.
+Cite every factual statement with the passage number in brackets, e.g. [2].
+Do not use outside knowledge and do not cite passages that are not listed.
+If the passages do not contain the answer, or the question assumes something the
+passages do not say, reply exactly: "Insufficient evidence: the course guides do not support an answer to this question."
+
+Evidence:
+[1] (chunk lab05#09, labs/lab05/README.md, section: Lab 5 — ORM, Safe Queries, and Query Execution > Part 3 — Compare hash joins)
+The scalar join builds a dictionary from each key on the left to its row positions, then probes that dictionary for every key on the right. The NumPy version groups left keys into hash buckets and compares each right key against the keys in its bucket. Hashing narrows the candidates; the equality check handles collisions. Every matching pair is returned, including duplicate-key combinations, as an inner join should. NumPy may use SIMD-capable CPU kernels for array comparisons, depending on the NumPy build and processor. The Python code still performs hashing, probing, and result construction in Python, so it is not
+
+[2] (chunk lab05#10, labs/lab05/README.md, section: Lab 5 — ORM, Safe Queries, and Query Execution > Part 3 — Compare hash joins)
+NumPy build and processor. The Python code still performs hashing, probing, and result construction in Python, so it is not guaranteed to be faster. np.show_runtime() can show available CPU capabilities, but it does not prove that a particular comparison used a particular instruction. The optional simd_hash_join.cpp version makes the SIMD step explicit with SSE2: it compares four signed 32-bit keys at a time, then checks any remaining keys one by one. It verifies its output against a simple nested-loop join on empty inputs, duplicates, negative keys, collisions, and random test data. Compiling it requires a separate x64 C++ toolchain; it
+
+[3] (chunk lab05#00, labs/lab05/README.md, section: Lab 5 — ORM, Safe Queries, and Query Execution)
+This lab connects two sides of database work. First, you’ll use a small Python application to read and write customer orders safely. Then you’ll build simple query operators and compare processing one row at a time with processing batches of rows. The final example uses a hash join to show where vectorized CPU operations can help. You can run the main exercises with Python and SQLite; PostgreSQL is optional. The native C++ SSE2 example is an extension for comparing an explicit SIMD implementation with the Python versions.
+
+Question: Which GPU kernel does the Lab 5 hash join use to probe the build table?
+Answer:
+
+=== 5. Answer ===
+The scalar join builds a dictionary from each key on the left to its row positions, then probes that dictionary for every key on the right. [1]
+Warning: these question words appear in none of the evidence passages: table, gpu. The question may assume something the guides do not say; check the premise.
+
+=== 6. Citations ===
+  [1] chunk lab05#09 -> labs/lab05/README.md / Lab 5 — ORM, Safe Queries, and Query Execution > Part 3 — Compare hash joins
+citations valid (each [n] is a retrieved chunk): True

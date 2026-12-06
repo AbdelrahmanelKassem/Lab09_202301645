@@ -1,0 +1,22 @@
+test_chunks_have_ids_sources_headings_and_no_empty_text (test_search.ChunkingTests.test_chunks_have_ids_sources_headings_and_no_empty_text) ... ok
+test_real_guides_load_with_both_configurations (test_search.ChunkingTests.test_real_guides_load_with_both_configurations) ... ok
+test_windows_size_and_overlap (test_search.ChunkingTests.test_windows_size_and_overlap) ... ok
+test_cosine_similarity_values (test_search.ExactSearchTests.test_cosine_similarity_values) ... ok
+test_exact_knn_matches_full_sort (test_search.ExactSearchTests.test_exact_knn_matches_full_sort) ... ok
+test_exact_knn_ranks_by_cosine_and_returns_distinct_ids (test_search.ExactSearchTests.test_exact_knn_ranks_by_cosine_and_returns_distinct_ids) ... ok
+test_hnsw_results_are_distinct_sorted_and_high_recall (test_search.HNSWTests.test_hnsw_results_are_distinct_sorted_and_high_recall) ... ok
+test_levels_are_reproducible_with_the_same_seed (test_search.HNSWTests.test_levels_are_reproducible_with_the_same_seed) ... ok
+test_stored_vector_finds_itself_and_larger_ef_is_not_worse (test_search.HNSWTests.test_stored_vector_finds_itself_and_larger_ef_is_not_worse) ... ok
+test_structure_every_node_on_layer0_and_entry_on_top (test_search.HNSWTests.test_structure_every_node_on_layer0_and_entry_on_top) ... ok
+test_trace_records_the_descent (test_search.HNSWTests.test_trace_records_the_descent) ... ok
+test_abstains_on_unrelated_question_even_if_a_chunk_passes_the_threshold (test_search.RAGTests.test_abstains_on_unrelated_question_even_if_a_chunk_passes_the_threshold) ... ok
+test_abstains_when_question_has_no_usable_embedding (test_search.RAGTests.test_abstains_when_question_has_no_usable_embedding) ... ok
+test_answer_citations_resolve_to_retrieved_chunks (test_search.RAGTests.test_answer_citations_resolve_to_retrieved_chunks) ... ok
+test_embedder_ignores_unknown_words (test_search.RAGTests.test_embedder_ignores_unknown_words) ... ok
+test_invented_citation_is_rejected (test_search.RAGTests.test_invented_citation_is_rejected) ... ok
+test_prompt_has_numbered_context_question_and_instructions (test_search.RAGTests.test_prompt_has_numbered_context_question_and_instructions) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.632s
+
+OK

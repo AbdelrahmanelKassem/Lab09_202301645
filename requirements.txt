@@ -1,0 +1,4 @@
+# Python 3.12. Only NumPy is needed: TF-IDF, exact search, HNSW, chunking, RAG and the
+# extractive answer generator are all implemented in this project. Tests use unittest
+# (standard library).
+numpy>=1.26

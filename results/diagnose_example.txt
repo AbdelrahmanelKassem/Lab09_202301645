@@ -1,0 +1,63 @@
+Indexed 174 chunks from 7 guides (chunk 100 words, overlap 20; 1589-d TF-IDF; HNSW M=8 ef=50 layers [174, 26, 1])
+
+=== 1. Query ===
+question : Why must the log be flushed before a dirty page is written to disk?
+method   : hnsw   k=3
+terms    : ['log', 'flush', 'dirty', 'page', 'written', 'disk']   (unknown to the corpus: none)
+
+=== 2. Retrieval (ranked) ===
+[1] score 0.337  lab08#13  labs/lab08/README.md  (evidence)
+     section: Lab 8 - Crash Recovery with ARIES > What survives a crash
+     text   : MiniARIES.crash() keeps exactly what a real disk would keep: Survives: data pages on disk, each with its page_lsn; Lost: the buffer pool and every dirty page in...
+[2] score 0.310  lab08#09  labs/lab08/README.md  (evidence)
+     section: Lab 8 - Crash Recovery with ARIES > Write-ahead logging > LSN vocabulary
+     text   : Name: lsn; Where it lives: each log record; Meaning: position of the record in the log. Name: prev_lsn; Where it lives: each transaction record; Meaning: previo...
+[3] score 0.297  lab08#07  labs/lab08/README.md  (evidence)
+     section: Lab 8 - Crash Recovery with ARIES > Write-ahead logging
+     text   : Every change is first described by a log record. The log is appended sequentially, and each record gets a log sequence number (LSN) that only grows. In aries.py...
+
+--- HNSW trace (chunk numbers are positions in the index) ---
+entry point: node 127 (top layer 2), ef=50
+layer 2: greedy path 127; go down to layer 1 at node 127
+layer 1: greedy path 127 -> 0 -> 149; go down to layer 0 at node 149
+layer 0: best-first search from node 149, visited 144 nodes, kept 50 candidates
+final candidates (best first): [144, 140, 138, 139, 149, 158, 152, 137, 159, 142, 153, 143, 154, 148, 37, 9, 136, 173, 141, 0, 8, 50, 132, 10, 172, 17, 56, 3, 162, 156, 155, 16, 49, 134, 147, 170, 146, 1, 171, 169, 7, 167, 164, 18, 6, 5, 55, 168, 103, 15]
+returned top-3: [144, 140, 138]
+returned nodes as chunks: 144 = lab08#13, 140 = lab08#09, 138 = lab08#07
+
+=== 3. Evidence rule ===
+PASS  usable embedding
+PASS  top score >= 0.1
+PASS  term coverage >= 0.5
+coverage 1.0; unsupported terms: none
+decision: all checks passed
+stage that stopped the answer: none (answer produced)
+
+=== 4. Prompt ===
+You are KnowledgeLens, an assistant for the CSAI302 lab guides.
+Answer the question using ONLY the numbered evidence passages below.
+Cite every factual statement with the passage number in brackets, e.g. [2].
+Do not use outside knowledge and do not cite passages that are not listed.
+If the passages do not contain the answer, or the question assumes something the
+passages do not say, reply exactly: "Insufficient evidence: the course guides do not support an answer to this question."
+
+Evidence:
+[1] (chunk lab08#13, labs/lab08/README.md, section: Lab 8 - Crash Recovery with ARIES > What survives a crash)
+MiniARIES.crash() keeps exactly what a real disk would keep: Survives: data pages on disk, each with its page_lsn; Lost: the buffer pool and every dirty page in it. Survives: the stable log, records 1 .. flushed_lsn; Lost: the unflushed log tail. Survives: the master record (master_lsn); Lost: the transaction table and the dirty page table. Survives: the audit trail; Lost: crash points and other in-memory flags.
+
+[2] (chunk lab08#09, labs/lab08/README.md, section: Lab 8 - Crash Recovery with ARIES > Write-ahead logging > LSN vocabulary)
+Name: lsn; Where it lives: each log record; Meaning: position of the record in the log. Name: prev_lsn; Where it lives: each transaction record; Meaning: previous record of the same transaction; the backward chain undo walks. Name: page_lsn; Where it lives: each page, on disk and in the buffer; Meaning: last change applied to this page. Name: rec_lsn; Where it lives: DPT entry for a dirty buffered page; Meaning: first change that made the page dirty since it was last clean. Name: last_lsn; Where it lives: ATT entry; Meaning: most recent record written by the transaction. Name: flushed_lsn; Where it
+
+[3] (chunk lab08#07, labs/lab08/README.md, section: Lab 8 - Crash Recovery with ARIES > Write-ahead logging)
+Every change is first described by a log record. The log is appended sequentially, and each record gets a log sequence number (LSN) that only grows. In aries.py the LSN is the record's position in the log, starting at 1. Two rules make the log sufficient: Log before data (undo rule). A data page may be written to disk only after every log record that changed it is on stable storage. Each page carries a pageLSN, the LSN of the last change applied to it, so the buffer manager checks flushedLSN >= pageLSN before writing. See MiniARIES.flush_page(). Log before commit
+
+Question: Why must the log be flushed before a dirty page is written to disk?
+Answer:
+
+=== 5. Answer ===
+A data page may be written to disk only after every log record that changed it is on stable storage. [3] MiniARIES.crash() keeps exactly what a real disk would keep: Survives: data pages on disk, each with its page_lsn; Lost: the buffer pool and every dirty page in it. [1]
+
+=== 6. Citations ===
+  [1] chunk lab08#13 -> labs/lab08/README.md / Lab 8 - Crash Recovery with ARIES > What survives a crash
+  [3] chunk lab08#07 -> labs/lab08/README.md / Lab 8 - Crash Recovery with ARIES > Write-ahead logging
+citations valid (each [n] is a retrieved chunk): True
